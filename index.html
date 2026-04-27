@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhagyashri Ji</title>
+    <style>
+        /* Font Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Background Image Layer */
+        #bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('im.jpg') no-repeat center center/cover; /* Make sure filename is im.jpg */
+            filter: brightness(0.4); 
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        /* Beautiful Initial Heart Screen (Tap Overlay) */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* A beautiful deep blue-purple magical gradient */
+            background: radial-gradient(circle, #001a33, #000, #00001a); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+            transition: opacity 1s ease;
+        }
+
+        /* Pumping Heart with deep glow */
+        .heart {
+            font-size: 120px;
+            color: #ff4d4d;
+            animation: pulse HeartBeat 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 30px #ff4d4d) drop-shadow(0 0 50px #ff1a1a);
+        }
+
+        /* Clicking text with pulsing blue glow */
+        .tap-text {
+            color: #00e5ff;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 
+                0 0 10px #00e5ff,
+                0 0 20px #00e5ff,
+                0 0 30px #00c3cc;
+            animation: textPulsate 2s infinite ease-in-out;
+            opacity: 0.8;
+        }
+
+        @keyframes HeartBeat {
+            0% { transform: scale(1); }
+            10% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes textPulsate {
+            0% { opacity: 0.6; text-shadow: 0 0 5px #00e5ff; }
+            50% { opacity: 1; text-shadow: 0 0 15px #00e5ff, 0 0 25px #00e5ff; }
+            100% { opacity: 0.6; text-shadow: 0 0 5px #00e5ff; }
+        }
+
+        /* Blue Glowing Main Card Text */
+        #text-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 85%;
+            z-index: 10;
+        }
+
+        .fade-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #00e5ff; /* Cyan Blue */
+            text-shadow: 
+                0 0 10px #00e5ff,
+                0 0 20px #00e5ff,
+                0 0 40px #008fb3,
+                0 0 60px #006080;
+            opacity: 0;
+            display: none;
+            transition: opacity 1.5s ease;
+            line-height: 1.3;
+        }
+
+        /* Blue Fireflies with soft glow */
+        .firefly {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #00e5ff;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 15px #00e5ff,
+                0 0 30px #00b3cc;
+            z-index: 5;
+            pointer-events: none;
+            animation: fly linear infinite;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0); opacity: 0; }
+            50% { opacity: 0.9; }
+            100% { transform: translate(var(--x), var(--y)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startSurprise()">
+        <div class="heart">❤️</div>
+        <div class="tap-text">Open for Magic</div>
+    </div>
+
+    <div id="bg-image"></div>
+
+    <audio id="song">
+        <source src="I Wanna Be Yours_128-(PagalWorld.Org.Im).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="text-container">
+        <div class="fade-text">hello mera baby kaise ho mere gugli mugli bush</div>
+        <div class="fade-text">mein yeh card bas aise hi bn raha hu koi khaas vajah nahi</div>
+        <div class="fade-text">bas a little reminder how precious you are for me</div>
+        <div class="fade-text">and how Mad i am for you</div>
+        <div class="fade-text">tumhari ek jhalak ke liye</div>
+        <div class="fade-text">ispe to ek shayri honi chahiye</div>
+        <div class="fade-text">ke tere sath bitaya har ek pal mukaml e safi hai</div>
+        <div class="fade-text">or nahi chahiye koi jannat mujhe</div>
+        <div class="fade-text">kyuki mujhe janat ka ehsaas krane ke liye teri ek jhalak hi kafi hai</div>
+        <div class="fade-text">and i am never leaving you till the last breath of my life</div>
+        <div class="fade-text">because you are not only meant to me, you are me</div>
+        <div class="fade-text">and leaving you is like leaving myself</div>
+        <div class="fade-text">mein sirf tumhare sath hi nahi hu, balki mein to aapse hi huu</div>
+        <div class="fade-text">mere sath lado jhago bacho ki tarah mujhe tang karo</div>
+        <div class="fade-text">because mein sirf tumse pyaar nahi karta, mein tumhari har cheze se pyaar karta hu</div>
+        <div class="fade-text">fir chahe vo tumhari feeling ka har part ho ya tumhare pyare lips se lekar pair ho</div>
+        <div class="fade-text">you are me i am you</div>
+        <div class="fade-text">and btw hum to bane hi ek dusre ke liye hai</div>
+        <div class="fade-text">and tum god ka gift ho</div>
+        <div class="fade-text">kyuki unhone tumhe tab bheja jab mujhe tumhari sabse zyada zarurat thi</div>
+        <div class="fade-text">khaq jaye to hume tab milaya jab hum dono ko ek dusre ki zarurat thi</div>
+        <div class="fade-text">red string theory now i beleive</div>
+        <div class="fade-text">tumhare aane ke baad mein har cheze mein vishvaas karta hu</div>
+        <div class="fade-text">destiny, love, care, a better person</div>
+        <div class="fade-text">you are amazing my love</div>
+        <div class="fade-text">and i always love you bacha (always and forever)</div>
+        <div class="fade-text">your cutu ❤️</div>
+    </div>
+
+    <script>
+        function startSurprise() {
+            // Hide the overlay
+            document.getElementById('overlay').style.display = 'none';
+            
+            // Show background with fade
+            const bg = document.getElementById('bg-image');
+            bg.style.opacity = '1';
+
+            // Play music
+            const audio = document.getElementById('song');
+            audio.play().catch(error => {
+                console.log("Auto-play blocked or file not found.");
+            });
+
+            // Start Blue Fireflies
+            for (let i = 0; i < 50; i++) {
+                createFirefly();
+            }
+
+            // Start Text Sequence (7 seconds interval)
+            showMessages(0);
+        }
+
+        function createFirefly() {
+            const f = document.createElement('div');
+            f.className = 'firefly';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = Math.random() * 100 + 'vh';
+            
+            // Randomized movement targets
+            f.style.setProperty('--x', (Math.random() * 500 - 250) + 'px');
+            f.style.setProperty('--y', (Math.random() * -500 - 100) + 'px');
+            
+            // Randomized duration and delay
+            f.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            f.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(f);
+        }
+
+        function showMessages(index) {
+            const lines = document.querySelectorAll('.fade-text');
+            if (index < lines.length) {
+                const currentLine = lines[index];
+                currentLine.style.display = 'block';
+                
+                // Fade in
+                setTimeout(() => {
+                    currentLine.style.opacity = '1';
+                }, 100);
+
+                // Wait for 7 seconds
+                setTimeout(() => {
+                    // Fade out
+                    currentLine.style.opacity = '0';
+                    setTimeout(() => {
+                        currentLine.style.display = 'none';
+                        showMessages(index + 1);
+                    }, 1500); 
+                }, 7000); 
+            }
+        }
+    </script>
+</body>
+</html>
